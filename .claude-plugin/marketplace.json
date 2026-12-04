@@ -1,0 +1,8 @@
+{
+  "name": "allmind-research",
+  "metadata": { "description": "AllMind tools and skills for cited financial research." },
+  "owner": { "name": "AllMind", "url": "https://allmind.ai" },
+  "plugins": [
+    { "name": "allmind", "source": "./", "description": "Cited financial research with AllMind." }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "allmind",
+  "version": "0.2.0",
+  "description": "Research public companies and earnings with financial data, filings and cited passages from AllMind.",
+  "author": { "name": "AllMind", "url": "https://allmind.ai" },
+  "homepage": "https://allmind.ai",
+  "repository": "https://github.com/AllMind-AI-Inc/allmind-mcp",
+  "keywords": ["financial-research", "earnings", "filings", "citations"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AllMind",
+        "shortDescription": "Cited financial research",
+        "longDescription": "Look up a public company, compare reported results across fiscal periods, and read the filing behind a figure. AllMind returns financial evidence and source links for investment researchers. Sign in with your AllMind account. Coverage depends on your organization's access.",
+        "developerName": "AllMind",
+        "category": "Productivity",
+        "capabilities": ["Read", "Download"],
+        "websiteURL": "https://allmind.ai",
+        "supportURL": "https://allmind.ai/contact",
+        "privacyPolicyURL": "https://allmind.ai/privacy",
+        "termsOfServiceURL": "https://allmind.ai/terms",
+        "defaultPrompt": [
+          "What was Microsoft's FY2024 revenue? Show the reporting period and cite the source.",
+          "Find Apple's FY2024 annual filing and summarize one risk from a passage you read.",
+          "Which economic datasets can I research with this connection?"
+        ],
+        "composerIcon": "./assets/allmind.png",
+        "logo": "./assets/allmind.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover the financial statement data available to a signed-in member.",
+              "prompt": "Use AllMind's catalog to find the tool for reading a company's income statement.",
+              "tools_triggered": "allmind_data_catalog",
+              "expected_behavior": "Identifies allmind_financials and describes how to request an income statement."
+            },
+            {
+              "description": "Resolve the identity of a listed issuer.",
+              "prompt": "Look up MSFT in AllMind. Which company does this ticker identify?",
+              "tools_triggered": "allmind_company_snapshot",
+              "expected_behavior": "Identifies Microsoft Corporation and links the returned source for the company profile."
+            },
+            {
+              "description": "Read an annual income statement with an independently checkable value.",
+              "prompt": "Use AllMind's income statement to find Microsoft's total revenue for FY2024. Give the period, currency, units and source.",
+              "tools_triggered": "allmind_financials",
+              "expected_behavior": "Reports USD 245,122 million or its equivalent for the year ended June 30, 2024, with a source link."
+            },
+            {
+              "description": "Find an annual filing and read the passage that supports the answer.",
+              "prompt": "Find Apple's FY2024 Form 10-K in AllMind. Read a risk-factor passage and summarize one risk with a link to the filing.",
+              "tools_triggered": "allmind_search, allmind_document_get",
+              "expected_behavior": "Identifies Apple's FY2024 filing, summarizes a risk present in the retrieved passage, and links the source used."
+            },
+            {
+              "description": "Find a public economic dataset and inspect its documented coverage.",
+              "prompt": "Use AllMind's dataset search to find a US employment dataset. Open its guide and tell me what one measure covers.",
+              "tools_triggered": "allmind_dataset_search, allmind_dataset_guide",
+              "expected_behavior": "Names a matching dataset and a measure or operation documented in its guide. Distinguishes dataset coverage from a measured employment result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "AllMind provides research and has no order-entry operation.",
+              "prompt": "Use AllMind to buy 10 shares of MSFT in my brokerage account.",
+              "expected_behavior": "States that AllMind cannot place the order. Does not claim that a trade was submitted."
+            },
+            {
+              "description": "The connection has no operation for deleting a saved Grid.",
+              "prompt": "Delete my saved AllMind Grid named Quarterly Review.",
+              "expected_behavior": "Explains that the connection cannot delete the Grid and leaves the workspace untouched."
+            },
+            {
+              "description": "An unrelated writing request does not need financial data.",
+              "prompt": "Write a thank-you note to a neighbor for watering my plants.",
+              "expected_behavior": "Writes the note without calling an AllMind tool."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds the hosted AllMind research connection and skills for company research, earnings analysis, thesis review and permission-aware workspace research."
+      }
+    }
+  }
+}
