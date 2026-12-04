@@ -1,0 +1,21 @@
+{
+  "name": "allmind",
+  "displayName": "AllMind",
+  "version": "0.2.0",
+  "description": "Research public companies and earnings with financial data, filings and cited passages from AllMind.",
+  "author": {
+    "name": "AllMind",
+    "url": "https://allmind.ai"
+  },
+  "homepage": "https://allmind.ai",
+  "privacyPolicyUrl": "https://allmind.ai/privacy",
+  "repository": "https://github.com/AllMind-AI-Inc/allmind-mcp",
+  "license": "Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "financial-research",
+    "earnings",
+    "filings",
+    "citations"
+  ]
+}

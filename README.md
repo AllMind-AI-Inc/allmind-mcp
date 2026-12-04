@@ -22,6 +22,8 @@ The hosted Streamable HTTP endpoint is `https://mcp.useallmind.ai/mcp`. Select O
 
 **Claude Code**
 
+The marketplace installs the same folder used for the Claude directory submission. [Claude plugin files](https://github.com/AllMind-AI-Inc/allmind-mcp/tree/main/plugins/allmind)
+
 ```shell
 claude plugin marketplace add AllMind-AI-Inc/allmind-mcp
 claude plugin install allmind@allmind-research
